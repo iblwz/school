@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان المقصف الصحي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #F3F4F6;
+        }
+        .survey-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .section-title {
+            color: #1F2937;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        .question-title {
+            color: #4B5563;
+            font-size: 1.125rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .option-label {
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #D1D5DB;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .option-label:hover {
+            border-color: #6B7280;
+        }
+        .option-label.checked {
+            background-color: #E5E7EB;
+            border-color: #6B7280;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .table-cell {
+            padding: 0.5rem;
+            text-align: center;
+        }
+        .table-header {
+            font-weight: bold;
+        }
+        .table-row:nth-child(odd) {
+            background-color: #F9FAFB;
+        }
+        /* Style for the print button - hide on print */
+        @media print {
+            #print-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="survey-container">
+        <div class="text-center mb-4">
+            <h1 class="text-3xl font-bold text-gray-800">ابتدائية سعد بن أبي وقاص</h1>
+        </div>
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-green-700">🥗 استبيان المقصف الصحي!</h1>
+            <p class="text-gray-600 mt-2 text-lg">ساعدنا في جعل المقصف أفضل!</p>
+        </div>
+
+        <div class="bg-gray-100 p-6 rounded-lg mb-8">
+            <p class="text-gray-800 text-lg leading-relaxed">
+                **مرحباً أيها الأصدقاء الأعزاء!**<br>
+                صحتكم تهمنا كثيراً، ولذلك نريد أن نعرف ما هي الوجبات الصحية التي تحبونها حقاً. مشاركتكم مهمة جداً لأنها ستساعدنا في اختيار أطعمة لذيذة ومغذية لمقصفنا. هيا بنا نبدأ!
+            </p>
+        </div>
+
+        <form id="surveyForm">
+            <!-- Question 1: Fruits -->
+            <div class="mb-8">
+                <h2 class="section-title">🍎 سؤال 1: الفواكه المفضلة</h2>
+                <p class="question-title">أي من الفواكه التالية تفضل أن تكون متوفرة في المقصف؟<br><span class="text-sm font-normal text-gray-500">(اختر كل ما ينطبق)</span></p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-4">
+                    <label class="option-label"><input type="checkbox" name="fruits" value="الموز" class="form-checkbox h-5 w-5 text-yellow-500 rounded">🍌 الموز</label>
+                    <label class="option-label"><input type="checkbox" name="fruits" value="التفاح" class="form-checkbox h-5 w-5 text-red-500 rounded">🍎 التفاح</label>
+                    <label class="option-label"><input type="checkbox" name="fruits" value="البرتقال" class="form-checkbox h-5 w-5 text-orange-500 rounded">🍊 البرتقال</label>
+                    <label class="option-label"><input type="checkbox" name="fruits" value="العنب" class="form-checkbox h-5 w-5 text-purple-500 rounded">🍇 العنب</label>
+                </div>
+            </div>
+
+            <!-- Question 2: Vegetables -->
+            <div class="mb-8">
+                <h2 class="section-title">🥕 سؤال 2: الخضروات</h2>
+                <p class="question-title">هل تفضل وجود هذه الخضروات كوجبة خفيفة في المقصف؟<br><span class="text-sm font-normal text-gray-500">(اختر ما تفضله)</span></p>
+                <div class="grid gap-4 mt-4">
+                    <label class="option-label"><input type="radio" name="vegetables" value="قطع الجزر الصغيرة" class="form-radio h-5 w-5 text-orange-500">🥕 قطع الجزر الصغيرة</label>
+                    <label class="option-label"><input type="radio" name="vegetables" value="شرائح الخيار" class="form-radio h-5 w-5 text-green-500">🥒 شرائح الخيار</label>
+                    <label class="option-label"><input type="radio" name="vegetables" value="الطماطم الكرزية" class="form-radio h-5 w-5 text-red-500">🍅 الطماطم الكرزية</label>
+                    <label class="option-label"><input type="radio" name="vegetables" value="أوراق الخس" class="form-radio h-5 w-5 text-green-500">🥬 أوراق الخس</label>
+                    <label class="option-label"><input type="radio" name="vegetables" value="الفلفل الملون" class="form-radio h-5 w-5 text-yellow-500">🫑 الفلفل الملون</label>
+                </div>
+            </div>
+
+            <!-- Question 3: Toast Toppings -->
+            <div class="mb-8">
+                <h2 class="section-title">🥑 سؤال 3: حشوات التوست!</h2>
+                <p class="question-title">أي من هذه الحشوات الصحية تفضل أن تكون متوفرة لسندويشات التوست؟<br><span class="text-sm font-normal text-gray-500">(اختر أكثر من خيار)</span></p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                    <label class="option-label"><input type="checkbox" name="toast_toppings" value="جبن قليل الدسم" class="form-checkbox h-5 w-5 text-gray-500 rounded">🧀 جبن قليل الدسم</label>
+                    <label class="option-label"><input type="checkbox" name="toast_toppings" value="شرائح الخيار والطماطم" class="form-checkbox h-5 w-5 text-lime-500 rounded">🥒 شرائح الخيار والطماطم</label>
+                    <label class="option-label"><input type="checkbox" name="toast_toppings" value="البيض بالجبنه" class="form-checkbox h-5 w-5 text-yellow-500 rounded">🍳 البيض بالجبنه</label>
+                    <label class="option-label"><input type="checkbox" name="toast_toppings" value="زبدة الفول السوداني الطبيعية" class="form-checkbox h-5 w-5 text-amber-800 rounded">🥜 زبدة الفول السوداني الطبيعية</label>
+                </div>
+            </div>
+
+            <!-- Question 4: Time of Day -->
+            <div class="mb-8">
+                <h2 class="section-title">⏱️ سؤال 4: متى تأكل؟</h2>
+                <p class="question-title">في أي وقت من اليوم الدراسي تفضل تناول وجبتك من المقصف؟</p>
+                <div class="grid gap-4 mt-4">
+                    <label class="option-label"><input type="radio" name="meal_time" value="في الفسحة الأولى" class="form-radio h-5 w-5 text-blue-500">في الفسحة الأولى</label>
+                    <label class="option-label"><input type="radio" name="meal_time" value="بعد نهاية الدوام مباشرة" class="form-radio h-5 w-5 text-blue-500">بعد نهاية الدوام مباشرة</label>
+                </div>
+            </div>
+
+            <!-- Question 5: Factors -->
+            <div class="mb-8">
+                <h2 class="section-title">🤔 سؤال 5: ما الذي يجعلك تختار الطعام؟</h2>
+                <p class="question-title">قم بتقييم أهمية العوامل التالية عند اختيارك لوجبة من المقصف:</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-gray-500 border-collapse mt-4">
+                        <thead class="bg-gray-200">
+                            <tr>
+                                <th class="table-cell table-header">العامل</th>
+                                <th class="table-cell table-header">غير مهم</th>
+                                <th class="table-cell table-header">مهم قليلاً</th>
+                                <th class="table-cell table-header">مهم</th>
+                                <th class="table-cell table-header">مهم جداً</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-row">
+                                <td class="table-cell text-gray-900 font-medium">**الطعم**</td>
+                                <td class="table-cell"><input type="radio" name="taste_rating" value="غير مهم" class="form-radio"></td>
+                                <td class="table-cell"><input type="radio" name="taste_rating" value="مهم قليلاً" class="form-radio"></td>
+                                <td class="table-cell"><input type="radio" name="taste_rating" value="مهم" class="form-radio"></td>
+                                <td class="table-cell"><input type="radio" name="taste_rating" value="مهم جداً" class="form-radio"></td>
+                            </tr>
+                            <tr class="table-row">
+                                <td class="table-cell text-gray-900 font-medium">**السعر**</td>
+                                <td class="table-cell"><input type="radio" name="price_rating" value="غير مهم" class="form-radio"></td>
+                                <td class="table-cell"><input type="radio" name="price_rating" value="مهم قليلاً" class="form-radio"></td>
+                                <td class="table-cell"><input type="radio" name="price_rating" value="مهم" class="form-radio"></td>
+                                <td class="table-cell"><input type="radio" name="price_rating" value="مهم جداً" class="form-radio"></td>
+                            </tr>
+                            <tr class="table-row">
+                                <td class="table-cell text-gray-900 font-medium">**القيمة الغذائية**</td>
+                                <td class="table-cell"><input type="radio" name="nutrition_rating" value="غير مهم" class="form-radio"></td>
+                                <td class="table-cell"><input type="radio" name="nutrition_rating" value="مهم قليلاً" class="form-radio"></td>
+                                <td class="table-cell"><input type="radio" name="nutrition_rating" value="مهم" class="form-radio"></td>
+                                <td class="table-cell"><input type="radio" name="nutrition_rating" value="مهم جداً" class="form-radio"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Question 6: Open Text -->
+            <div class="mb-8">
+                <h2 class="section-title">💬 سؤال 6: رأيك يهمنا!</h2>
+                <p class="question-title">هل لديك أي اقتراحات أخرى لوجبات صحية ترغب في رؤيتها في المقصف؟<br><span class="text-sm font-normal text-gray-500">(مثال: سلطة فواكه، زبادي مع فواكه، إلخ)</span></p>
+                <textarea id="suggestions" name="suggestions" rows="4" class="w-full p-3 mt-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="اكتب رأيك هنا..."></textarea>
+            </div>
+            
+            <!-- Student/Parent Info & Approval -->
+            <div class="mb-8">
+                <h2 class="section-title">معلومات ولي الأمر</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label for="student-name" class="block text-sm font-medium text-gray-700">اسم الطالب:</label>
+                        <input type="text" id="student-name" name="student_name" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="اكتب اسم الطالب هنا">
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <p class="text-sm font-font-medium text-gray-700">الموافقة على المقصف:</p>
+                        <div class="flex items-center space-x-2">
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" name="cafeteria_approval" value="نعم" class="form-checkbox h-5 w-5 text-green-500 rounded">
+                                <span class="ml-2 text-gray-700">نعم</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" name="cafeteria_approval" value="لا" class="form-checkbox h-5 w-5 text-red-500 rounded">
+                                <span class="ml-2 text-gray-700">لا</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-8">
+                <button type="submit" id="submit-button" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition duration-300 ease-in-out">
+                    إرسال الاستبيان
+                </button>
+            </div>
+            <div id="status-message" class="mt-4 text-center text-sm font-medium"></div>
+
+        </form>
+
+        <div class="text-center mt-12">
+            <h1 class="text-3xl font-bold text-green-700">🥳 شكراً لمشاركتك!</h1>
+            <p class="text-gray-600 mt-2 text-lg">رأيك سيساعدنا في جعل المقصف مكاناً أفضل للجميع.</p>
+            <p class="text-gray-600 mt-2 text-lg">استمتع بيومك!</p>
+            <p class="text-gray-500 mt-4 text-sm font-medium">سيتم اطلاق المقصف التجريبي لمدة أسبوع بعد الاعتماد لدراسة نجاحه أو لا</p>
+        </div>
+    </div>
+    <script>
+        // Add class to change checkbox/radio button style
+        document.querySelectorAll('.option-label input').forEach(input => {
+            input.addEventListener('change', (e) => {
+                const parent = e.target.closest('.option-label');
+                if (e.target.type === 'radio') {
+                    document.querySelectorAll(`input[name="${e.target.name}"]`).forEach(radio => {
+                        radio.closest('.option-label').classList.remove('checked');
+                    });
+                }
+                if (e.target.checked) {
+                    parent.classList.add('checked');
+                } else {
+                    parent.classList.remove('checked');
+                }
+            });
+        });
+
+        // Form Submission Logic
+        document.getElementById('surveyForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const form = event.target;
+            const submitButton = document.getElementById('submit-button');
+            const statusMessage = document.getElementById('status-message');
+            
+            submitButton.disabled = true;
+            statusMessage.textContent = '...جاري إرسال البيانات';
+            statusMessage.style.color = '#1D4ED8';
+
+            // Collect all form data
+            const formData = {
+                timestamp: new Date().toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh' }),
+                student_name: document.getElementById('student-name').value,
+                fruits: Array.from(form.querySelectorAll('input[name="fruits"]:checked')).map(el => el.value),
+                vegetables: form.querySelector('input[name="vegetables"]:checked')?.value || '',
+                toast_toppings: Array.from(form.querySelectorAll('input[name="toast_toppings"]:checked')).map(el => el.value),
+                meal_time: form.querySelector('input[name="meal_time"]:checked')?.value || '',
+                taste_rating: form.querySelector('input[name="taste_rating"]:checked')?.value || '',
+                price_rating: form.querySelector('input[name="price_rating"]:checked')?.value || '',
+                nutrition_rating: form.querySelector('input[name="nutrition_rating"]:checked')?.value || '',
+                suggestions: document.getElementById('suggestions').value,
+                cafeteria_approval: form.querySelector('input[name="cafeteria_approval"]:checked')?.value || ''
+            };
+
+            // Replace with your Google Apps Script Web App URL
+            const url = 'https://script.google.com/macros/s/AKfycbx9jKJp9HrXjpXn29CevqsFzuYAtSgB9WYyY1ohvvhe7AgawPDUaChDVctGhAwvHWRQ/exec'; 
+
+            fetch(url, {
+                method: 'POST',
+                mode: 'no-cors', // Required for Google Apps Script
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(() => {
+                statusMessage.textContent = 'تم الإرسال بنجاح! شكراً لك.';
+                statusMessage.style.color = '#15803D';
+                submitButton.disabled = false;
+                form.reset();
+                document.querySelectorAll('.option-label').forEach(label => label.classList.remove('checked'));
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusMessage.textContent = 'حدث خطأ. يرجى المحاولة مرة أخرى.';
+                statusMessage.style.color = '#B91C1C';
+                submitButton.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
